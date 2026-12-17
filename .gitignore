@@ -1,0 +1,7 @@
+*.o
+*.obj
+*.exe
+/scheduler
+/scheduler_asan
+__pycache__/
+.vscode/

@@ -1,0 +1,79 @@
+========================================
+ADAPTIVE PRIORITY SCHEDULER PROJECT
+========================================
+Enter Number of Processes (1-100): 
+Process 1
+Arrival Time: Burst Time: Priority (1 = Highest): 
+Process 2
+Arrival Time: Burst Time: Priority (1 = Highest): 
+Process 3
+Arrival Time: Burst Time: Priority (1 = Highest): 
+Process 4
+Arrival Time: Burst Time: Priority (1 = Highest): 
+Process 5
+Arrival Time: Burst Time: Priority (1 = Highest): 
+=========== EXISTING ALGORITHM RESULTS ===========
+Fixed Aging Threshold Used: 10
+
+PID	AT	BT	IP	FP	ST	CT	WT	TAT	RT	PROM
+-------------------------------------------------------------------------------
+P1	0	16	1	1	0	16	0	16	0	0
+P2	0	6	4	2	24	30	24	30	24	2
+P3	0	3	3	1	21	24	21	24	21	2
+P4	4	5	2	1	16	21	12	17	12	1
+P5	6	4	5	3	30	34	24	28	24	2
+
+Gantt chart (start-end):
+[0-16 P1] [16-21 P4] [21-24 P3] [24-30 P2] [30-34 P5] 
+
+
+Average Waiting Time    : 16.20
+Average Turnaround Time : 23.00
+Average Response Time   : 16.20
+Maximum Waiting Time    : 24
+Long-wait Processes (> 30): 0
+Total Promotions        : 7
+CPU Utilization         : 100.00%
+Throughput              : 0.1471 processes/unit
+CPU Idle Time           : 0
+Finish Time             : 34
+
+=========== PROPOSED ALGORITHM RESULTS ===========
+Dynamic Aging Threshold Used: 15
+
+PID	AT	BT	IP	FP	ST	CT	WT	TAT	RT	PROM
+-------------------------------------------------------------------------------
+P1	0	16	1	1	0	16	0	16	0	0
+P2	0	6	4	3	24	30	24	30	24	1
+P3	0	3	3	2	16	19	16	19	16	1
+P4	4	5	2	1	19	24	15	20	15	1
+P5	6	4	5	4	30	34	24	28	24	1
+
+Gantt chart (start-end):
+[0-16 P1] [16-19 P3] [19-24 P4] [24-30 P2] [30-34 P5] 
+
+
+Average Waiting Time    : 15.80
+Average Turnaround Time : 22.60
+Average Response Time   : 15.80
+Maximum Waiting Time    : 24
+Long-wait Processes (> 30): 0
+Total Promotions        : 4
+CPU Utilization         : 100.00%
+Throughput              : 0.1471 processes/unit
+CPU Idle Time           : 0
+Finish Time             : 34
+
+================ BEFORE VS AFTER COMPARISON ================
+Metric                             Existing     Proposed
+Avg Waiting Time                      16.20        15.80
+Avg Turnaround Time                   23.00        22.60
+Avg Response Time                     16.20        15.80
+Maximum Waiting Time                     24           24
+Long-wait Processes                       0            0
+Promotions                                7            4
+CPU Utilization (%)                  100.00       100.00
+Throughput                           0.1471       0.1471
+
+Proposed scheduling reduced average waiting time for this workload.
+Long-wait count is a starvation-risk indicator, not proof of starvation.
